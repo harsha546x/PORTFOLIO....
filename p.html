@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kadiyam Harsha Vardhan | CSE & Gaming Portfolio</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b0d17;
+      --neon-gold: #f2a900;
+      --neon-cyan: #00f2fe;
+      --neon-pink: #ff007f;
+      --neon-purple: #8a2be2;
+      --glass: rgba(20, 24, 42, 0.72);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top left, #1c1038, #0b0d17 60%, #1a1405);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fixed PUBG-Style Helmet & Crosshair Background Watermark */
+    .pubg-bg {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 520px;
+      height: 520px;
+      z-index: -1;
+      opacity: 0.14;
+      pointer-events: none;
+      animation: floatLogo 6s ease-in-out infinite;
+      filter: drop-shadow(0 0 25px rgba(242, 169, 0, 0.6));
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -53%) scale(1.04); }
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 8%;
+      background: rgba(11, 13, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(242, 169, 0, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--neon-gold), var(--neon-pink), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1.5px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--neon-gold);
+      text-shadow: 0 0 10px var(--neon-gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 6rem 10% 4rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple));
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 0 15px rgba(255, 0, 127, 0.5);
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, #ffffff, var(--neon-gold), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-gold), #ff6a00);
+      color: #0b0d17;
+      box-shadow: 0 0 20px rgba(242, 169, 0, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(242, 169, 0, 0.8);
+    }
+
+    .btn-secondary {
+      border: 2px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      background: transparent;
+    }
+
+    .btn-secondary:hover {
+      background: var(--neon-cyan);
+      color: #0b0d17;
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+    }
+
+    /* Sections & Cards */
+    section {
+      padding: 4rem 8%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      color: var(--neon-gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--neon-gold), var(--neon-pink), var(--neon-cyan));
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--neon-gold);
+      box-shadow: 0 12px 30px rgba(0, 242, 254, 0.18);
+    }
+
+    .card h3 {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--neon-cyan);
+      margin-bottom: 0.8rem;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      color: #d1d5db;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .tags {
+      margin-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      background: rgba(242, 169, 0, 0.15);
+      border: 1px solid var(--neon-gold);
+      color: var(--neon-gold);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 3rem;
+      color: #9ca3af;
+      font-size: 0.9rem;
+    }
+
+    footer span {
+      color: var(--neon-gold);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom PUBG Level-3 Helmet & Crosshair Background Graphic -->
+  <div class="pubg-bg">
+    <svg viewBox="0 0 500 500" xmlns="http://w3.org">
+      <!-- Outer Target Ring -->
+      <circle cx="250" cy="250" r="220" fill="none" stroke="#f2a900" stroke-width="8" stroke-dasharray="40 20"/>
+      <circle cx="250" cy="250" r="185" fill="none" stroke="#00f2fe" stroke-width="3"/>
+      <!-- Crosshair Lines -->
+      <line x1="250" y1="10" x2="250" y2="70" stroke="#f2a900" stroke-width="8"/>
+      <line x1="250" y1="430" x2="250" y2="490" stroke="#f2a900" stroke-width="8"/>
+      <line x1="10" y1="250" x2="70" y2="250" stroke="#f2a900" stroke-width="8"/>
+      <line x1="430" y1="250" x2="490" y2="250" stroke="#f2a900" stroke-width="8"/>
+      <!-- Iconic Spetsnaz Level-3 Helmet Silhouette -->
+      <path d="M140 220 C140 120, 360 120, 360 220 L370 330 C370 365, 330 385, 250 385 C170 385, 130 365, 130 330 Z" fill="#f2a900"/>
+      <!-- Helmet Visor Shield -->
+      <path d="M155 215 L345 215 L335 325 C335 345, 300 355, 250 355 C200 355, 165 345, 165 325 Z" fill="#0b0d17"/>
+      <!-- Eye Slit -->
+      <rect x="175" y="245" width="150" height="26" rx="6" fill="#f2a900"/>
+      <!-- Helmet Bolts -->
+      <circle cx="152" cy="230" r="7" fill="#0b0d17"/>
+      <circle cx="348" cy="230" r="7" fill="#0b0d17"/>
+      <!-- Text Emblem -->
+      <text x="250" y="420" text-anchor="middle" fill="#f2a900" font-family="Orbitron, sans-serif" font-weight="800" font-size="34" letter-spacing="6">WINNER</text>
+    </svg>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">KHV // GAMER.DEV</div>
+    <ul>
+      <li><a href="#about">Player Stats</a></li>
+      <li><a href="#skills">Loadout</a></li>
+      <li><a href="#projects">Quests</a></li>
+      <li><a href="#contact">Squad Up</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="badge">VIT-AP UNIVERSITY • CSE CORE</div>
+    <h1>KADIYAM HARSHA VARDHAN</h1>
+    <p>Computer Science & Engineering student by day, full-time gamer conquering virtual battlegrounds all day. Building sleek code and chasing Winner Winner Chicken Dinners.</p>
+    <div class="btn-group">
+      <a href="#projects" class="btn btn-primary">Explore My Projects</a>
+      <a href="#contact" class="btn btn-secondary">Join My Lobby</a>
+    </div>
+  </header>
+
+  <!-- About / Stats Section -->
+  <section id="about">
+    <h2 class="section-title">Player Profile</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🎓 Academic Class</h3>
+        <p><strong>Branch:</strong> B.Tech in Computer Science & Engineering (CSE Core)<br>
+           <strong>University:</strong> VIT-AP University, Amaravati<br>
+           Focused on core computing fundamentals, algorithms, and software development.</p>
+      </div>
+      <div class="card">
+        <h3>🎮 Primary Passions</h3>
+        <p><strong>Main Hobby:</strong> Playing video games all day!<br>
+           Passionate about battle royales, tactical shooters, fast reflexes, teamwork, and immersive game mechanics.</p>
+      </div>
+      <div class="card">
+        <h3>⚡ Current Mission</h3>
+        <p>Combining my love for gaming with Computer Science—exploring web development, game logic, and creative problem-solving.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills / Loadout Section -->
+  <section id="skills">
+    <h2 class="section-title">Tech & Gaming Loadout</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>💻 Coding Arsenal</h3>
+        <p>Core languages and tools I use to build software and web applications.</p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">C / C++</span>
+          <span class="tag">Java</span>
+          <span class="tag">HTML5 & CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Git & GitHub</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🕹️ Gaming Strengths</h3>
+        <p>Skills sharpened across countless hours in competitive lobbies.</p>
+        <div class="tags">
+          <span class="tag">PUBG / BGMI</span>
+          <span class="tag">Squad Strategy</span>
+          <span class="tag">Map Awareness</span>
+          <span class="tag">Quick Reflexes</span>
+          <span class="tag">Clutch Plays</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2 class="section-title">Completed Quests (Projects)</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🏆 Gaming Portfolio Website</h3>
+        <p>A vibrant, responsive personal portfolio built with custom CSS animations and an inline SVG PUBG Level-3 helmet watermark.</p>
+        <div class="tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">SVG Art</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🎯 Mini Aim & Reaction Trainer</h3>
+        <p>A browser-based reflex tester designed for gamers to warm up click speed and tracking accuracy before dropping into a match.</p>
+        <div class="tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">DOM</span>
+          <span class="tag">Game Logic</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📊 VIT-AP CSE Lab Tracker</h3>
+        <p>A lightweight dashboard to organize CSE Core coursework, coding assignments, and lab schedules cleanly.</p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Web UI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2 class="section-title">Drop Into My Lobby</h2>
+    <div class="card" style="text-align: center; max-width: 650px; margin: 0 auto;">
+      <h3>Ready to Code or Squad Up?</h3>
+      <p style="margin-bottom: 1.5rem;">Whether you want to collaborate on a CSE project, push this site to GitHub Pages, or team up for a match, reach out anytime!</p>
+      <div class="tags" style="justify-content: center;">
+        <span class="tag">📍 VIT-AP University</span>
+        <span class="tag">💻 GitHub: @harsha-vardhan</span>
+        <span class="tag">🎮 In-Game ID: Add Your ID Here</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    Crafted with ⚡ by <span>Kadiyam Harsha Vardhan</span> | CSE Core • VIT-AP
+  </footer>
+
+</body>
+</html>
